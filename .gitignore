@@ -1,0 +1,12 @@
+# .gitignore
+.env
+.env.*
+*.key
+*.pem
+*.crt
+*.tar.gz
+*credentials*
+CREDENTIALS.md
+tailscale-creds.txt
+.picea-fleet-authkey
+devices.json

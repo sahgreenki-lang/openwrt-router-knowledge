@@ -1,0 +1,28 @@
+All Picea dashboards + apps now captured. Final blueprint: 10 MB total.
+
+Picea dashboards (14 HTML)	Size
+picea_energy_flow.html	245 KB ← main dashboard (MEGA 2 shows this)
+picea_dashboard_reconstruction.html	59 KB
+picea_dp_browser.html	1.3 MB
+picea_expert_system.html	134 KB
+picea_error_codes.html	309 KB
+picea_service_log_analysis.html	251 KB
+picea_ini_diff.html	80 KB
+picea_default_config_docs.html	182 KB
+picea_electron_routes.html	79 KB
+picea_internal_api_docs.html	103 KB
+picea_live_api_tester.html	60 KB
+picea_gesamtuebersicht.html	75 KB
+c2_control.html	55 KB
+mcp_hilfe.html	8 KB
+Picea apps	Size
+picea_proxy_v2.py	30 KB (JSON-RPC 443 ↔ browser)
+picea_web.py	30 KB (dashboard web server :8891)
+picea_lighthouse.py	36 KB (audit / fleet)
+picea_mcp_server.py	4 KB (MCP server)
+backup_install.sh	3 KB
+watchdog.sh	500 B
+fleet_registry.json	1.2 KB
+lighthouse_audit.log	1.8 KB
+KI_COMM_BRIDGE.md	2 KB
+All inside /home/baronki/openwrt-blueprint/root-picea.tar.gz and /home/baronki/openwrt-blueprint/picea-configs.tar.gz. Restored by ./restore.sh → picea-proxy, picea-web, picea-lighthouse, picea-mcp init scripts on the new router.

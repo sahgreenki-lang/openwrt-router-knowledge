@@ -1,0 +1,1919 @@
+# Live router snapshot — TCS Ground Zero (192.168.150.1 / 100.69.71.117)
+# Captured 2026-12-25, secrets redacted
+
+DISTRIB_ID='OpenWrt'
+DISTRIB_RELEASE='23.05-SNAPSHOT'
+DISTRIB_REVISION='r0-3601c2a49'
+DISTRIB_TARGET='ipq53xx/generic'
+DISTRIB_ARCH='aarch64_cortex-a53_neon-vfpv4'
+DISTRIB_DESCRIPTION='OpenWrt 23.05-SNAPSHOT r0-3601c2a49'
+DISTRIB_TAINTS='no-all busybox override'
+=== HOSTNAME ===
+IVOTECH1
+=== UPTIME ===
+ 12:01:45 up 77 days, 18:40,  load average: 1.02, 1.04, 0.95
+=== IP ADDR ===
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+bond0            DOWN           
+miireg           DOWN           
+eth0             UP             192.168.178.20/24 
+eth1             UP             
+ip6tnl0@NONE     DOWN           
+sit0@NONE        DOWN           
+gre0@NONE        DOWN           
+gretap0@NONE     DOWN           
+erspan0@NONE     DOWN           
+ip6gre0@NONE     DOWN           
+teql0            DOWN           
+mld-wifi0        DOWN           
+wifi0            UNKNOWN        
+soc0             DOWN           
+wifi1            UNKNOWN        
+wifi2            UNKNOWN        
+soc1             DOWN           
+wlan0            UP             
+wlan1            UP             
+wlan2            UP             
+br-lan           UP             192.168.150.1/24 
+eth1.1@eth1      UP             
+wlan14           UP             
+tailscale0       UNKNOWN        100.81.208.19/32 
+=== ROUTES ===
+default via 192.168.178.1 dev eth0 proto static src 192.168.178.20 metric 10 
+100.64.0.0/10 dev tailscale0 scope link 
+192.168.150.0/24 dev br-lan proto kernel scope link src 192.168.150.1 
+192.168.178.0/24 dev eth0 proto static scope link metric 10 
+=== NETWORK ===
+
+config interface 'loopback'
+	option device 'lo'
+	option proto 'static'
+	option ipaddr '127.0.0.1'
+	option netmask '255.0.0.0'
+
+config globals 'globals'
+	option ula_prefix 'fdcd:d092:4619::/48'
+
+config device
+	option name 'br-lan'
+	option type 'bridge'
+	option macaddr '94:83:c4:c1:01:39'
+	option priority '0'
+	option stp '1'
+	option max_age '8'
+	option hello_time '1'
+	option forward_delay '2'
+	list ports 'eth1.1'
+
+config device
+	option name 'eth1.1'
+	option macaddr '94:83:c4:c1:01:39'
+	option isolate '0'
+
+config interface 'lan'
+	option device 'br-lan'
+	option proto 'static'
+	option ipaddr '192.168.150.1'
+	option netmask '255.255.255.0'
+	option ip6assign '60'
+	option isolate '0'
+	option multicast_querier '0'
+	option igmp_snooping '0'
+	option display_name 'main'
+
+config device
+	option name 'eth0'
+	option macaddr '94:83:C4:C1:01:37'
+
+config interface 'wan'
+	option device 'eth0'
+	option proto 'dhcp'
+	option force_link '0'
+	option ipv6 '0'
+	option classlessroute '0'
+	option metric '10'
+	option username 'ak8519595179'
+	option password <REDACTED>
+
+config interface 'wan6'
+	option proto 'dhcpv6'
+	option device '@wan'
+	option disabled '1'
+
+config switch
+	option name 'switch0'
+	option reset '1'
+	option enable_vlan '0'
+
+config switch
+	option name 'switch1'
+	option reset '1'
+	option enable_vlan '1'
+
+config switch_vlan 'vlan_lan'
+	option device 'switch1'
+	option vlan '1'
+	option ports '4 5 6 7 3t'
+
+config interface 'guest'
+	option force_link '1'
+	option proto 'static'
+	option ipaddr '192.168.9.1'
+	option netmask '255.255.255.0'
+	option ip6assign '60'
+	option multicast_querier '1'
+	option igmp_snooping '0'
+	option isolate '0'
+	option disabled '1'
+	option device 'br-guest'
+	option display_name 'guest'
+	option vlan_id '9'
+
+config rule 'policy_relay_lo_rt_lan'
+	option lookup '16800'
+	option in 'loopback'
+	option priority '1'
+
+config interface 'tethering6'
+	option device '@tethering'
+	option proto 'dhcpv6'
+	option disabled '1'
+
+config interface 'wwan6'
+	option device '@wwan'
+	option proto 'dhcpv6'
+	option disabled '1'
+
+config interface 'secondwan'
+	option ipv6 '0'
+	option proto 'dhcp'
+	option metric '15'
+	option force_link '0'
+	option classlessroute '0'
+
+config interface 'secondwan6'
+	option proto 'dhcpv6'
+	option device '@secondwan'
+	option disabled '1'
+
+config rule 'policy_default_rt_vpn'
+	option mark '0x8000/0xc000'
+	option lookup '8000'
+	option priority '1101'
+	option invert '1'
+
+config rule6 'policy_default_rt_vpn6'
+	option mark '0x8000/0xc000'
+	option lookup '8000'
+	option priority '1101'
+	option invert '1'
+
+config rule 'policy_default_rt_vpn_ts'
+	option lookup 'main'
+	option priority '1099'
+	option mark '0x80000/0xc0000'
+	option invert '0'
+
+config device
+	option name 'br-guest'
+	option type 'bridge'
+	option bridge_empty '1'
+	option macaddr '5E:6D:74:19:BE:B9'
+
+config interface 'iot'
+	option force_link '1'
+	option device 'br-iot'
+	option proto 'static'
+	option ipaddr '192.168.10.1'
+	option netmask '255.255.255.0'
+	option delegate '0'
+	option multicast_querier '1'
+	option igmp_snooping '0'
+	option isolate '1'
+	option disabled '1'
+	option display_name 'iot'
+	option vlan_id '10'
+
+config device
+	option name 'br-iot'
+	option type 'bridge'
+	option bridge_empty '1'
+	option macaddr 'AA:C5:5A:6D:99:EA'
+
+config interface 'modem_1_1_s1_6'
+	option ifname '@modem_1_1_s1'
+	option proto 'dhcpv6'
+	option disabled '1'
+
+config interface 'modem_2_1_s1_6'
+	option ifname '@modem_2_1_s1'
+	option proto 'dhcpv6'
+	option disabled '1'
+
+config interface 'wwan'
+	option proto 'dhcp'
+	option classlessroute '0'
+	option metric '20'
+	option hostname '*'
+	option mtu '1500'
+
+=== DHCP ===
+
+config dnsmasq
+	option domainneeded '1'
+	option filterwin2k '0'
+	option localise_queries '1'
+	option rebind_protection '0'
+	option rebind_localhost '1'
+	option local '/lan/'
+	option domain 'taile39a76.ts.net'
+	option expandhosts '1'
+	option nonegcache '0'
+	option authoritative '1'
+	option readethers '1'
+	option leasefile '/tmp/dhcp.leases'
+	option resolvfile '/tmp/resolv.conf.d/resolv.conf.auto'
+	option nonwildcard '1'
+	option localservice '1'
+	option ednspacket_max '1232'
+	option filter_aaaa '1'
+	option filter_a '0'
+	option confdir '/tmp/dnsmasq.d'
+
+config dhcp 'lan'
+	option interface 'lan'
+	option start '100'
+	option limit '150'
+	option leasetime '12h'
+	option dhcpv4 'server'
+	option dhcpv6 'disabled'
+	option ra 'disabled'
+	option ra_slaac '1'
+	option force '1'
+	option ignore '0'
+
+config dhcp 'wan'
+	option interface 'wan'
+	option ignore '1'
+
+config dhcp 'guest'
+	option interface 'guest'
+	option start '100'
+	option limit '150'
+	option leasetime '12h'
+	option dhcpv6 'disabled'
+	option ra 'disabled'
+	option force '1'
+
+config odhcpd 'odhcpd'
+	option maindhcp '0'
+	option leasefile '/tmp/hosts/odhcpd'
+	option leasetrigger '/usr/sbin/odhcpd-update'
+	option loglevel '4'
+
+config domain
+	option name 'console.gl-inet.com'
+	option ip '192.168.150.1'
+
+config domain
+	option name 'console.gl-inet.com'
+	option ip '::ffff:192.168.150.1'
+
+config dhcp 'secondwan'
+	option interface 'secondwan'
+	option ignore '1'
+
+config dhcp 'iot'
+	option interface 'iot'
+	option start '100'
+	option limit '150'
+	option leasetime '12h'
+	option dhcpv6 'disabled'
+	option ra 'disabled'
+	option ndp 'disabled'
+	option force '1'
+
+=== FIREWALL ===
+
+config defaults
+	option syn_flood '1'
+	option input 'REJECT'
+	option output 'ACCEPT'
+	option forward 'REJECT'
+	option disabled '0'
+
+config zone
+	option name 'lan'
+	list network 'lan'
+	option input 'ACCEPT'
+	option output 'ACCEPT'
+	option forward 'ACCEPT'
+
+config zone
+	option name 'wan'
+	list network 'wan'
+	list network 'wan6'
+	list network 'wwan'
+	list network 'secondwan'
+	option input 'DROP'
+	option output 'ACCEPT'
+	option forward 'REJECT'
+	option masq '1'
+	option mtu_fix '1'
+
+config forwarding
+	option src 'lan'
+	option dest 'wan'
+	option enabled '1'
+
+config rule
+	option name 'Allow-DHCP-Renew'
+	option src 'wan'
+	option proto 'udp'
+	option dest_port '68'
+	option target 'ACCEPT'
+	option family 'ipv4'
+
+config rule
+	option name 'Allow-IGMP'
+	option src 'wan'
+	option proto 'igmp'
+	option family 'ipv4'
+	option target 'ACCEPT'
+
+config rule
+	option name 'Allow-DHCPv6'
+	option src 'wan'
+	option proto 'udp'
+	option dest_port '546'
+	option family 'ipv6'
+	option target 'ACCEPT'
+
+config rule
+	option name 'Allow-MLD'
+	option src 'wan'
+	option proto 'icmp'
+	option src_ip 'fe80::/10'
+	list icmp_type '130/0'
+	list icmp_type '131/0'
+	list icmp_type '132/0'
+	list icmp_type '143/0'
+	option family 'ipv6'
+	option target 'ACCEPT'
+
+config rule
+	option name 'Allow-ICMPv6-Input'
+	option src 'wan'
+	option proto 'icmp'
+	option limit '1000/sec'
+	option family 'ipv6'
+	option target 'ACCEPT'
+	list icmp_type 'destination-unreachable'
+	list icmp_type 'packet-too-big'
+	list icmp_type 'time-exceeded'
+	list icmp_type 'bad-header'
+	list icmp_type 'unknown-header-type'
+	list icmp_type 'router-solicitation'
+	list icmp_type 'neighbour-solicitation'
+	list icmp_type 'router-advertisement'
+	list icmp_type 'neighbour-advertisement'
+
+config rule
+	option name '<REDACTED>'
+	option src 'wan'
+	option dest '*'
+	option proto 'icmp'
+	option limit '1000/sec'
+	option family 'ipv6'
+	option target 'ACCEPT'
+	list icmp_type 'destination-unreachable'
+	list icmp_type 'packet-too-big'
+	list icmp_type 'time-exceeded'
+	list icmp_type 'bad-header'
+	list icmp_type 'unknown-header-type'
+
+config rule
+	option name 'Allow-IPSec-ESP'
+	option src 'wan'
+	option dest 'lan'
+	option proto 'esp'
+	option target 'ACCEPT'
+
+config rule
+	option name 'Allow-ISAKMP'
+	option src 'wan'
+	option dest 'lan'
+	option dest_port '500'
+	option proto 'udp'
+	option target 'ACCEPT'
+
+config zone
+	option name 'guest'
+	option network 'guest'
+	option forward 'REJECT'
+	option output 'ACCEPT'
+	option input 'REJECT'
+
+config forwarding
+	option src 'guest'
+	option dest 'wan'
+	option enabled '1'
+
+config rule
+	option name 'Allow-DHCP'
+	option src 'guest'
+	option target 'ACCEPT'
+	option proto 'udp'
+	option dest_port '67-68'
+
+config rule
+	option name 'Allow-DNS'
+	option src 'guest'
+	option target 'ACCEPT'
+	option proto 'tcp udp'
+	option dest_port '53'
+
+config include 'nat6'
+	option path '/etc/firewall.nat6'
+	option reload '1'
+
+config include 'security'
+	option type 'script'
+	option path '/etc/firewall.security'
+	option reload '1'
+
+config zone
+	option name 'iot'
+	option network 'iot'
+	option forward 'REJECT'
+	option output 'ACCEPT'
+	option input 'REJECT'
+
+config forwarding
+	option src 'iot'
+	option dest 'wan'
+	option enabled '1'
+
+config rule
+	option name 'Allow-DHCP'
+	option src 'iot'
+	option target 'ACCEPT'
+	option proto 'udp'
+	option dest_port '67-68'
+
+config rule
+	option name 'Allow-DNS'
+	option src 'iot'
+	option target 'ACCEPT'
+	option proto 'tcp udp'
+	option dest_port '53'
+
+config rule
+	option name 'Block-LAN-mgmt-guest'
+	option src 'lan'
+	option dest_ip '192.168.9.1'
+	option proto 'tcp udp'
+	option dest_port '80 443 8080 8443'
+	option target 'REJECT'
+
+config rule
+	option name 'Block-LAN-mgmt-iot'
+	option src 'lan'
+	option dest_ip '192.168.10.1'
+	option proto 'tcp udp'
+	option dest_port '80 443 8080 8443'
+	option target 'REJECT'
+
+config include 'dns_order'
+	option type 'script'
+	option path '/etc/firewall.dns_order'
+	option reload '1'
+	option enabled '1'
+
+config include 'qcanssecm'
+	option type 'script'
+	option path '/etc/firewall.d/qca-nss-ecm'
+
+config include
+	option enabled '1'
+	option type 'script'
+	option path '/etc/netifyd/nftables-init'
+	option reload '1'
+	option fw4_compatible '1'
+
+config include 'glblock'
+	option type 'script'
+	option path '/usr/bin/gl_block.sh'
+	option reload '1'
+
+config include
+	option type 'script'
+	option path '/etc/firewall.pf'
+	option reload '0'
+
+config zone 'tailscale0'
+	option name 'tailscale0'
+	option input 'ACCEPT'
+	option mtu_fix '1'
+	list device 'tailscale0'
+
+config rule 'sambasharewan'
+	option src 'wan'
+	option dest_port '137 138 139 445'
+	option dest_proto 'tcpudp'
+	option target 'DROP'
+
+config rule 'sambasharelan'
+	option src 'lan'
+	option dest_port '137 138 139 445'
+	option dest_proto 'tcpudp'
+	option target 'ACCEPT'
+
+config rule 'glnas_ser'
+	option src 'wan'
+	option dest_port '6000-6002'
+	option dest_proto 'tcp'
+	option target 'DROP'
+
+config rule 'webdav_wan'
+	option src 'wan'
+	option dest_port '6008'
+	option dest_proto 'tcp'
+	option target 'DROP'
+
+config rule 'ping_wan'
+	option src 'wan'
+	option proto 'icmp'
+	option icmp_type 'echo-request'
+	option target 'ACCEPT'
+	option gl_prio '2'
+
+config rule 'ping_wan6'
+	option src 'wan'
+	option proto 'icmp'
+	option icmp_type 'echo-request'
+	option target 'ACCEPT'
+	option gl_prio '2'
+	option family 'ipv6'
+
+config rule 'https_wan'
+	option src 'wan'
+	option proto 'tcp'
+	option dest_port '443'
+	option target 'ACCEPT'
+	option gl_prio '2'
+
+config rule 'https_wan6'
+	option src 'wan'
+	option proto 'tcp'
+	option dest_port '443'
+	option target 'ACCEPT'
+	option gl_prio '2'
+	option family 'ipv6'
+
+config rule 'ssh_wan'
+	option src 'wan'
+	option proto 'tcp'
+	option dest_port '22'
+	option target 'ACCEPT'
+	option gl_prio '2'
+
+config rule 'ssh_wan6'
+	option src 'wan'
+	option proto 'tcp'
+	option dest_port '22'
+	option target 'ACCEPT'
+	option gl_prio '2'
+	option family 'ipv6'
+
+=== SYSTEM ===
+
+config system
+	option hostname 'IVOTECH1'
+	option timezone 'CET-1CEST,M3.5.0,M10.5.0/3'
+	option ttylogin '1'
+	option log_size '128'
+	option urandom_seed '0'
+	option compat_version '1.0'
+	option cronloglevel '10'
+	option zonename 'Europe/Berlin'
+	option log_proto 'udp'
+	option conloglevel '8'
+
+config timeserver 'ntp'
+	list server '0.openwrt.pool.ntp.org'
+	list server '1.openwrt.pool.ntp.org'
+	list server '2.openwrt.pool.ntp.org'
+	list server '3.openwrt.pool.ntp.org'
+
+=== WIRELESS ===
+
+config wifi-device 'wifi0'
+	option type 'qcawificfg80211'
+	option channel 'auto'
+	option macaddr '94:83:c4:c1:01:3a'
+	option hwmode '11beg'
+	option disabled '0'
+	option noscan '1'
+	option country 'DE'
+	option txpower '30'
+	option random_bssid '1'
+	option band '2g'
+	option htmode 'HT40'
+	option legacy_rates '0'
+
+config wifi-iface 'wifi2g'
+	option device 'wifi0'
+	option network 'lan'
+	option mode 'ap'
+	option ssid 'IVOTECH1'
+	option encryption 'psk2+ccmp'
+	option disablecoext '1'
+	option macaddr 'E2:D8:AC:BF:17:DF'
+	option factory_macaddr '94:83:c4:c1:01:3a'
+	option key <REDACTED>
+	option wds '1'
+	option isolate '0'
+	option hidden '0'
+	option ifname 'wlan0'
+	option ieee80211k '1'
+	option bss_transition '1'
+	option sae '0'
+	option init '1'
+	option notify_mgmt_frames '1'
+	option multi_ap '2'
+	option wps_cred_add_sae '1'
+	option multi_ap_backhaul_ssid 'gl-mesh-bh-bPFPvotGdb'
+	option multi_ap_backhaul_key 'TFoFdReJ'
+	option random_bssid '1'
+	option no_beacon_rsnxe '1'
+
+config wifi-device 'wifi1'
+	option type 'qcawificfg80211'
+	option channel 'auto'
+	option macaddr '94:83:c4:c1:01:3b'
+	option hwmode '11bea'
+	option disabled '0'
+	option country 'DE'
+	option txpower '30'
+	option random_bssid '1'
+	option band '5g'
+	option htmode 'HT160'
+	option channels '36,40,44,48'
+
+config wifi-iface 'wifi5g'
+	option device 'wifi1'
+	option network 'lan'
+	option mode 'ap'
+	option ssid 'IVOTECH1-5G'
+	option encryption 'psk2+ccmp'
+	option macaddr '66:CD:F6:CD:48:89'
+	option factory_macaddr '94:83:c4:c1:01:3b'
+	option key <REDACTED>
+	option wds '1'
+	option isolate '0'
+	option hidden '0'
+	option ifname 'wlan1'
+	option ieee80211k '1'
+	option bss_transition '1'
+	option sae '1'
+	option init '1'
+	option notify_mgmt_frames '1'
+	option multi_ap '2'
+	option wps_cred_add_sae '1'
+	option multi_ap_backhaul_ssid 'gl-mesh-bh-bPFPvotGdb'
+	option multi_ap_backhaul_key 'TFoFdReJ'
+	option wps_pbc '1'
+	option wps_pbc_enable '1'
+	option random_bssid '1'
+	option no_beacon_rsnxe '0'
+
+config wifi-device 'wifi2'
+	option type 'qcawificfg80211'
+	option channel 'auto'
+	option macaddr '94:83:c4:c1:01:3c'
+	option hwmode '11bea'
+	option disabled '0'
+	option country 'DE'
+	option txpower '30'
+	option random_bssid '1'
+	option band '6g'
+	option htmode 'HT320'
+	option channels '37,53,69,85'
+	option chan_6g_only_psc '1'
+	option require_mode 'ax'
+
+config wifi-iface 'wifi6g'
+	option device 'wifi2'
+	option network 'lan'
+	option mode 'ap'
+	option ssid 'IVOTECH1-6G'
+	option encryption 'ccmp'
+	option macaddr '66:3A:9F:B8:DC:AD'
+	option factory_macaddr '94:83:c4:c1:01:3c'
+	option sae_pwe '1'
+	option key <REDACTED>
+	option wds '1'
+	option isolate '0'
+	option hidden '0'
+	option ifname 'wlan2'
+	option ieee80211k '1'
+	option bss_transition '1'
+	option sae '1'
+	option acs_6g_only_psc '1'
+	option init '1'
+	option notify_mgmt_frames '1'
+	option multi_ap '2'
+	option wps_cred_add_sae '1'
+	option multi_ap_backhaul_ssid 'gl-mesh-bh-bPFPvotGdb'
+	option multi_ap_backhaul_key 'TFoFdReJ'
+	option random_bssid '1'
+	option no_beacon_rsnxe '0'
+
+config wifi-iface 'guest2g'
+	option device 'wifi0'
+	option network 'guest'
+	option mode 'ap'
+	option ifname 'wlan01'
+	option encryption 'psk2+ccmp'
+	option key <REDACTED>
+	option ssid 'GL-BE9300-137-Guest'
+	option macaddr '4A:AF:73:C8:0C:B5'
+	option factory_macaddr '96:83:c4:c1:01:3a'
+	option guest '1'
+	option disabled '1'
+	option wds '1'
+	option isolate '1'
+	option hidden '0'
+	option notify_mgmt_frames '1'
+	option random_bssid '1'
+	option no_beacon_rsnxe '1'
+
+config wifi-iface 'wlanmld2g'
+	option device 'wifi0'
+	option network 'lan'
+	option mode 'ap'
+	option macaddr 'BE:FD:27:C2:B3:05'
+	option factory_macaddr '94:83:c4:c1:01:3e'
+	option ssid 'GL-BE9300-137-MLO'
+	option encryption 'ccmp'
+	option sae '1'
+	option key <REDACTED>
+	option wds '1'
+	option isolate '0'
+	option hidden '0'
+	option ifname 'wlan02'
+	option ieee80211k '1'
+	option bss_transition '1'
+	option disabled '1'
+	option mld 'mld0'
+	option notify_mgmt_frames '1'
+	option random_bssid '1'
+	option no_beacon_rsnxe '0'
+
+config wifi-iface 'wlanmldguest2g'
+	option device 'wifi0'
+	option network 'guest'
+	option mode 'ap'
+	option ifname 'wlan03'
+	option encryption 'ccmp'
+	option sae '1'
+	option key <REDACTED>
+	option ssid '<REDACTED>'
+	option macaddr '42:1C:08:9B:37:44'
+	option factory_macaddr '96:83:c4:c1:01:3e'
+	option guest '1'
+	option disabled '1'
+	option wds '1'
+	option isolate '1'
+	option hidden '0'
+	option mld 'mld1'
+	option notify_mgmt_frames '1'
+	option random_bssid '1'
+	option no_beacon_rsnxe '0'
+
+config wifi-iface 'guest5g'
+	option device 'wifi1'
+	option network 'guest'
+	option mode 'ap'
+	option ifname 'wlan11'
+	option encryption 'psk2+ccmp'
+	option key <REDACTED>
+	option ssid '<REDACTED>'
+	option macaddr 'AA:D7:6C:50:76:3C'
+	option factory_macaddr '96:83:c4:c1:01:3b'
+	option guest '1'
+	option disabled '1'
+	option wds '1'
+	option isolate '1'
+	option hidden '0'
+	option notify_mgmt_frames '1'
+	option random_bssid '1'
+	option no_beacon_rsnxe '1'
+
+config wifi-iface 'wlanmld5g'
+	option device 'wifi1'
+	option network 'lan'
+	option mode 'ap'
+	option macaddr '4A:AF:53:6B:27:6A'
+	option factory_macaddr '94:83:c4:c1:01:3f'
+	option ssid 'GL-BE9300-137-MLO'
+	option encryption 'ccmp'
+	option sae '1'
+	option key <REDACTED>
+	option wds '1'
+	option isolate '0'
+	option hidden '0'
+	option ifname 'wlan12'
+	option ieee80211k '1'
+	option bss_transition '1'
+	option disabled '1'
+	option mld 'mld0'
+	option notify_mgmt_frames '1'
+	option random_bssid '1'
+	option no_beacon_rsnxe '0'
+
+config wifi-iface 'wlanmldguest5g'
+	option device 'wifi1'
+	option network 'guest'
+	option mode 'ap'
+	option ifname 'wlan13'
+	option encryption 'ccmp'
+	option sae '1'
+	option key <REDACTED>
+	option ssid '<REDACTED>'
+	option macaddr '02:9F:44:9E:C7:6D'
+	option factory_macaddr '96:83:c4:c1:01:3f'
+	option guest '1'
+	option disabled '1'
+	option wds '1'
+	option isolate '1'
+	option hidden '0'
+	option mld 'mld1'
+	option notify_mgmt_frames '1'
+	option random_bssid '1'
+	option no_beacon_rsnxe '0'
+
+config wifi-iface 'guest6g'
+	option device 'wifi2'
+	option network 'guest'
+	option mode 'ap'
+	option ifname 'wlan21'
+	option encryption 'ccmp'
+	option sae_pwe '1'
+	option key <REDACTED>
+	option ssid '<REDACTED>'
+	option macaddr '66:3A:9F:B8:DC:ae'
+	option factory_macaddr '94:83:c4:c1:01:3d'
+	option guest '1'
+	option disabled '1'
+	option wds '1'
+	option isolate '1'
+	option hidden '0'
+	option sae '1'
+	option notify_mgmt_frames '1'
+	option random_bssid '1'
+	option no_beacon_rsnxe '0'
+
+config wifi-iface 'wlanmld6g'
+	option device 'wifi2'
+	option network 'lan'
+	option mode 'ap'
+	option macaddr '66:3A:9F:B8:DC:af'
+	option factory_macaddr '94:83:c4:c1:01:40'
+	option ssid 'GL-BE9300-137-MLO'
+	option encryption 'ccmp'
+	option sae '1'
+	option key <REDACTED>
+	option wds '1'
+	option isolate '0'
+	option hidden '0'
+	option ifname 'wlan22'
+	option ieee80211k '1'
+	option bss_transition '1'
+	option disabled '1'
+	option mld 'mld0'
+	option notify_mgmt_frames '1'
+	option random_bssid '1'
+	option no_beacon_rsnxe '0'
+
+config wifi-iface 'wlanmldguest6g'
+	option device 'wifi2'
+	option network 'guest'
+	option mode 'ap'
+	option ifname 'wlan23'
+	option encryption 'ccmp'
+	option sae '1'
+	option key <REDACTED>
+	option ssid '<REDACTED>'
+	option macaddr '66:3A:9F:B8:DC:b0'
+	option factory_macaddr '94:83:c4:c1:01:41'
+	option guest '1'
+	option disabled '1'
+	option wds '1'
+	option isolate '1'
+	option hidden '0'
+	option mld 'mld1'
+	option notify_mgmt_frames '1'
+	option random_bssid '1'
+	option no_beacon_rsnxe '0'
+
+config wifi-iface 'iot2g'
+	option device 'wifi0'
+	option network 'iot'
+	option mode 'ap'
+	option ifname 'wlan06'
+	option encryption 'psk2+ccmp'
+	option key <REDACTED>
+	option ssid 'GL-BE9300-137-IoT'
+	option macaddr 'AE:F0:C7:0A:45:1C'
+	option factory_macaddr '98:83:c4:c1:01:39'
+	option iot '1'
+	option disabled '1'
+	option wds '1'
+	option isolate '1'
+	option hidden '0'
+	option init '0'
+	option random_bssid '1'
+	option notify_mgmt_frames '1'
+	option no_beacon_rsnxe '1'
+
+config wifi-iface 'iot5g'
+	option device 'wifi1'
+	option network 'iot'
+	option mode 'ap'
+	option ifname 'wlan16'
+	option encryption 'psk2+ccmp'
+	option key <REDACTED>
+	option ssid '<REDACTED>'
+	option macaddr '36:DF:85:73:8C:F1'
+	option factory_macaddr '98:83:c4:c1:01:3a'
+	option iot '1'
+	option disabled '1'
+	option wds '1'
+	option isolate '1'
+	option hidden '0'
+	option init '0'
+	option random_bssid '1'
+	option notify_mgmt_frames '1'
+	option no_beacon_rsnxe '1'
+
+config wifi-iface 'bbss5g'
+	option device 'wifi1'
+	option mode 'ap'
+	option ifname 'wlan14'
+	option disabled '0'
+	option network 'lan'
+	option wds '1'
+	option ieee80211k '1'
+	option bss_transition '1'
+	option multi_ap '1'
+	option hidden '1'
+	option notify_mgmt_frames '1'
+	option ssid 'gl-mesh-bh-bPFPvotGdb'
+	option key <REDACTED>
+	option encryption 'ccmp'
+	option sae '1'
+	option macaddr '42:FB:50:BB:86:01'
+	option no_beacon_rsnxe '0'
+
+config wifi-iface 'bsta5g'
+	option device 'wifi1'
+	option mode 'sta'
+	option ifname 'wlan15'
+	option multi_ap '1'
+	option wps_cred_add_sae '1'
+	option disabled '1'
+	option default_disabled '1'
+	option macaddr '76:3E:08:B7:67:C2'
+
+config wifi-iface 'sta'
+	option mode 'sta'
+	option ifname 'sta0'
+	option device 'wifi0'
+	option network 'wwan'
+	option ssid 'ZTE_7A8ADC'
+	option bssid '88:9e:96:7a:8a:dc'
+	option macaddr '3A:B1:2C:11:37:4B'
+	option key <REDACTED>
+	option encryption 'psk2'
+	option disabled '1'
+
+=== PACKAGES ===
+adguardhome-conntrack - 0.107.73-2
+amneziawg-tools - 1.0.20260223-1
+amx-cli - v0.6.0-1
+amxrt - v2.6.1-1
+athdiag - gd34b66c-dirty-1
+athtestcmd-lith - gd34b66c-dirty-1
+attr - 2.5.1-1
+avahi-dbus-daemon - 0.8-8
+aw-s2s - git-2026.232.34961-b95eb41-1
+bark-router-client - 2.16.38-release
+base-files - 13-r0-3601c2a49
+bind-dig - 9.18.24-1
+bind-libs - 9.18.24-1
+blkid - 2.39-2
+block-mount - 2023-02-28-bfe882d5-1
+breakpad - 0.1-1
+breakpad-wrapper - 1.0-1
+bridge - 1.7.1-1
+busybox - 1.36.1-1
+ca-bundle - 20260601-1
+ca-certificates - 20260601-1
+cgi-io - 2022-08-10-901b0f04-21
+chat - 2.4.9.git-2021-01-04-4
+chrony-nts - 4.4-1
+cnssdiag - gd34b66c-dirty
+comgt - 0.32-35
+comgt-ncm - 0.32-35
+conntrack - 1.4.8-1
+coreutils - 9.3-1
+coreutils-timeout - 9.3-1
+curl - 8.6.0-1
+dashboard - 1
+dbus - 1.13.18-12
+dhcpdiscover - 1
+dnscrypt-proxy2 - 2.1.5-1
+dnsmasq-full - 2.92-6
+dnsproxy - 0.79.0-1
+dosfstools - 4.2-4
+dropbear - 2024.86-1
+e2fsprogs - 1.47.0-2
+ebtables-legacy - 2018-06-27-48cff25d-1
+etherwake - 1.09-5
+ethtool - 6.3-1
+f2fs-tools - 1.16.0-1
+f2fsck - 1.16.0-1
+fcgi - 2.4.2-1
+file - 5.44-1
+firewall4 - 2023-09-01-598d9fbb-1
+flock - 2.39-2
+fstools - 2023-02-28-bfe882d5-1
+ftm - gd34b66c-dirty-1
+fwtool - 2019-11-12-8f7fe925-1
+getrandom - 2022-08-13-4c7b720b-2
+gl-line-graph - git-2026.208.31201-75ef182-1
+gl-oui-rpc - git-2026.216.41548-7cf2f01-1
+gl-sdk4-2b - git-2026.208.24654-6e70cae-1
+gl-sdk4-acl - git-2025.042.14435-c2946a3-1
+gl-sdk4-adguardhome - git-2026.110.30455-cffe4de-1
+gl-sdk4-arp-scan - 1.0.1-1
+gl-sdk4-bark - git-2025.213.27510-e522deb-1
+gl-sdk4-base-files - git-2026.246.21863-6f964e2-1
+gl-sdk4-cable - git-2026.223.43128-9fd2631-1
+gl-sdk4-carrier-monitor - git-2025.349.14651-3c50f20-1
+gl-sdk4-cellular - git-2026.210.33863-f258763-1
+gl-sdk4-clients - git-2026.239.38086-7ed4ffd-1
+gl-sdk4-cloud - git-2026.236.36903-9f26f10-1
+gl-sdk4-ddns - git-2026.177.24085-1280ef5-1
+gl-sdk4-dns - git-2026.204.14170-5647369-1
+gl-sdk4-dpi - 1.0.2-git-2026.230.34063-957c3b6
+gl-sdk4-edgerouter - git-2026.159.24424-5c8d8e9-1
+gl-sdk4-firewall - git-2026.208.30927-459375a-1
+gl-sdk4-fullconenat - git-2025.317.28192-e972afc-1
+gl-sdk4-guest - git-2026.180.43602-c486055-1
+gl-sdk4-igmp - git-2026.026.36136-3e0f909-1
+gl-sdk4-iot-wifi - git-2026.195.25919-b6cfba6-1
+gl-sdk4-ipv6 - git-2026.224.30328-28be759-1
+gl-sdk4-keepcfg - git-2026.072.39687-8a7e6ca-1
+gl-sdk4-led - git-2026.073.33984-001bfce-1
+gl-sdk4-local-access - git-2026.078.07200-fa95d1b-1
+gl-sdk4-log - git-2024.360.32136-e57000a-1
+gl-sdk4-logread - git-2026.167.09240-b7390bf-1
+gl-sdk4-lua-utils - git-2026.247.10974-92f12b0-1
+gl-sdk4-luci - git-2026.180.06842-ca5b8dd-1
+gl-sdk4-mpifd - git-2026.217.31372-6f3e18c-1
+gl-sdk4-nas-exfat - 1.6-1
+gl-sdk4-nas-utils - git-2026.169.04569-11be1f7
+gl-sdk4-nas-web - git-2026.187.27134-33d0952-1
+gl-sdk4-netmode - git-2026.196.27159-5432aba-1
+gl-sdk4-network - git-2026.149.40448-bbc5799-1
+gl-sdk4-network-diag - git-2025.115.13494-368898c-1
+gl-sdk4-ovpn-client - git-2026.204.11035-0880983-1
+gl-sdk4-ovpn-server - git-2026.261.31824-2993644-1
+gl-sdk4-p2p-daemon - git-2026.176.27114-79aa458-1
+gl-sdk4-plugins - git-2026.188.29594-b35999d-1
+gl-sdk4-portal - git-2025.015.31488-58ed9e8-1
+gl-sdk4-qos - git-2026.198.11368-389a1d6-1
+gl-sdk4-qsdk-wifi - git-2026.239.24451-38e5a78-1
+gl-sdk4-repeater-v2 - git-2026.254.05263-399e24b-1
+gl-sdk4-rtty - git-2026.147.14655-abc68fc-1
+gl-sdk4-s2s - git-2026.152.05379-50a6e0b-1
+gl-sdk4-sip_alg - git-2025.219.32438-913177f-1
+gl-sdk4-sms-forward - git-2026.194.27415-352f7ef-1
+gl-sdk4-sqm - git-2026.198.11453-154597a-1
+gl-sdk4-system - git-2026.208.39460-11cad1f-1
+gl-sdk4-tailscale - git-2026.115.30503-5e77334-1
+gl-sdk4-tethering - git-2026.147.24133-80329a6-1
+gl-sdk4-timer - git-2026.173.07554-fed7bd9-1
+gl-sdk4-tor - git-2026.023.23380-b227206-1
+gl-sdk4-uci - git-2025.042.27505-7e5f319-1
+gl-sdk4-ui-account - git-2026.222.28471-b7a1e80-1
+gl-sdk4-ui-acl-view - git-2026.216.24857-b700559-1
+gl-sdk4-ui-adguardhome - git-2026.246.07734-dd5be60-1
+gl-sdk4-ui-admin-password - git-2026.195.27717-18ab3ad-1
+gl-sdk4-ui-advanced - git-2026.216.24857-b700559-1
+gl-sdk4-ui-bark - git-2026.149.05963-4490db5-1
+gl-sdk4-ui-bridge - git-2026.219.39068-9e00d72-1
+gl-sdk4-ui-clients - git-2026.243.16245-934c2cd-1
+gl-sdk4-ui-cloud - git-2026.233.23048-75c3ed7-1
+gl-sdk4-ui-contentprotection - git-2026.141.22698-e65d8c4-1
+gl-sdk4-ui-core - git-2026.251.39355-390f51d-1
+gl-sdk4-ui-dnsview - git-2026.246.07734-dd5be60-1
+gl-sdk4-ui-dpifeatures - git-2026.149.07709-cbc11a5-1
+gl-sdk4-ui-dynamicdns - git-2026.203.10803-dbb5f2d-1
+gl-sdk4-ui-edgerouter - git-2026.195.27717-18ab3ad-1
+gl-sdk4-ui-ethernet-port - git-2026.217.06557-da0c119-1
+gl-sdk4-ui-firewallview - git-2026.195.27717-18ab3ad-1
+gl-sdk4-ui-flowstatistics - git-2026.224.22255-a1fe843-1
+gl-sdk4-ui-goodpas - git-2026.243.35349-d7f52ba-1
+gl-sdk4-ui-home - git-2026.226.28728-b8bd437-1
+gl-sdk4-ui-igmp - git-2026.195.27717-18ab3ad-1
+gl-sdk4-ui-internet - git-2026.254.34543-663f009-1
+gl-sdk4-ui-ipv6 - git-2026.215.13379-1cb9da5-1
+gl-sdk4-ui-login - git-2026.232.23055-894e3d8-1
+gl-sdk4-ui-logview - git-2026.195.27717-18ab3ad-1
+gl-sdk4-ui-management-control - git-2026.084.11493-f6c66c7-1
+gl-sdk4-ui-mesh - git-2026.254.15889-b8bb410-1
+gl-sdk4-ui-multiwan - git-2026.173.32178-52b7881-1
+gl-sdk4-ui-nasview - git-2026.252.09066-51908c1-1
+gl-sdk4-ui-netadvanced - git-2026.195.27717-18ab3ad-1
+gl-sdk4-ui-netnat - git-2026.218.29321-da66147-1
+gl-sdk4-ui-overview - git-2026.239.25156-ebcf161-1
+gl-sdk4-ui-ovpnserver - git-2026.226.14925-fd7e936-1
+gl-sdk4-ui-parental-control - git-2026.195.27717-18ab3ad-1
+gl-sdk4-ui-plugins - git-2026.173.32178-52b7881-1
+gl-sdk4-ui-process - git-2026.195.22221-31215b1-1
+gl-sdk4-ui-qos - git-2026.077.32659-c32108d-1
+gl-sdk4-ui-reset - git-2026.173.32178-52b7881-1
+gl-sdk4-ui-sms - git-2026.105.32331-e736278-1
+gl-sdk4-ui-sqm - git-2026.254.34543-663f009-1
+gl-sdk4-ui-tailscaleview - git-2026.218.29321-da66147-1
+gl-sdk4-ui-timedtask - git-2026.247.13434-d51fa97-1
+gl-sdk4-ui-timezone - git-2026.203.10803-dbb5f2d-1
+gl-sdk4-ui-torview - git-2026.246.07734-dd5be60-1
+gl-sdk4-ui-upgrade - git-2026.205.29019-31b27b4-1
+gl-sdk4-ui-vlan - git-2026.232.31666-22fc70e-1
+gl-sdk4-ui-vpn-client - git-2026.244.39062-7baf155-1
+gl-sdk4-ui-vpndashboard - git-2026.244.39062-7baf155-1
+gl-sdk4-ui-welcome - git-2026.230.05747-c016966-1
+gl-sdk4-ui-wgserver - git-2026.226.14925-fd7e936-1
+gl-sdk4-ui-wireless - git-2026.247.13434-d51fa97-1
+gl-sdk4-ui-zerotierview - git-2026.218.29321-da66147-1
+gl-sdk4-upgrade - git-2026.229.40901-9e8c785-1
+gl-sdk4-utils - git-2026.218.25422-8651ad7-1
+gl-sdk4-vlan-subnet - 20260824-1
+gl-sdk4-vpn-client - git-2026.237.24162-c8a6c6f-1
+gl-sdk4-vpn-policy - git-2026.194.21752-26880d4-1
+gl-sdk4-vpn-utils - git-2026.197.50052-82277bb-1
+gl-sdk4-webdav - git-2026.174.22270-a654c33
+gl-sdk4-wg-client - git-2026.218.26113-ca01610-1
+gl-sdk4-wg-server - git-2026.167.21821-77ffacc-1
+gl-sdk4-wifi - git-2026.237.11919-df8c5d4-1
+gl-sdk4-zerotier - git-2026.023.15346-855450a-1
+gl-sdk5-mesh - git-2026.254.34851-d29568d-1
+gl-wld - git-2026.254.34851-d29568d-1
+ip-bridge - 6.3.0-1
+ip-full - 6.3.0-1
+ip6tables-nft - 1.8.8-2
+iperf3 - 3.10-1
+ipset - 7.17-1
+iptables-mod-conntrack-extra - 1.8.8-2
+iptables-mod-extra - 1.8.8-2
+iptables-mod-filter - 1.8.8-2
+iptables-mod-fullconenat - 2023-01-01-74c5e6f3-1
+iptables-mod-ipopt - 1.8.8-2
+iptables-mod-ipsec - 1.8.8-2
+iptables-mod-nat-extra - 1.8.8-2
+iptables-mod-nfqueue - 1.8.8-2
+iptables-mod-physdev - 1.8.8-2
+iptables-mod-tproxy - 1.8.8-2
+iptables-nft - 1.8.8-2
+iw - 5.19-1
+iwinfo - 2023-07-01-ca79f641-1
+jansson4 - 2.14-3
+jq - 1.6-2
+jshn - 2023-05-23-75a3b870-1
+jsonfilter - 2024-01-23-594cfa86-1
+kernel - 5.4.213-1-<REDACTED>
+kmod-amneziawg - 5.4.213+0-ac946a9-2
+kmod-arptables - 5.4.213-1
+kmod-asn1-decoder - 5.4.213-1
+kmod-ata-ahci - 5.4.213-1
+kmod-ata-core - 5.4.213-1
+kmod-block2mtd - 5.4.213-1
+kmod-bonding - 5.4.213-1
+kmod-bootconfig - 5.4.213+1-1
+kmod-br-netfilter - 5.4.213-1
+kmod-button-hotplug - 5.4.213-3
+kmod-cfg80211-internal - 5.4.213+gd34b66c-dirty-1
+kmod-crypto-acompress - 5.4.213-1
+kmod-crypto-aead - 5.4.213-1
+kmod-crypto-arc4 - 5.4.213-1
+kmod-crypto-authenc - 5.4.213-1
+kmod-crypto-cbc - 5.4.213-1
+kmod-crypto-chacha20poly1305 - 5.4.213-1
+kmod-crypto-crc32 - 5.4.213-1
+kmod-crypto-crc32c - 5.4.213-1
+kmod-crypto-ctr - 5.4.213-1
+kmod-crypto-deflate - 5.4.213-1
+kmod-crypto-des - 5.4.213-1
+kmod-crypto-ecb - 5.4.213-1
+kmod-crypto-echainiv - 5.4.213-1
+kmod-crypto-gcm - 5.4.213-1
+kmod-crypto-gf128 - 5.4.213-1
+kmod-crypto-ghash - 5.4.213-1
+kmod-crypto-hash - 5.4.213-1
+kmod-crypto-hmac - 5.4.213-1
+kmod-crypto-lib-chacha20 - 5.4.213-1
+kmod-crypto-lib-chacha20poly1305 - 5.4.213-1
+kmod-crypto-lib-poly1305 - 5.4.213-1
+kmod-crypto-manager - 5.4.213-1
+kmod-crypto-md5 - 5.4.213-1
+kmod-crypto-null - 5.4.213-1
+kmod-crypto-rng - 5.4.213-1
+kmod-crypto-seqiv - 5.4.213-1
+kmod-crypto-sha1 - 5.4.213-1
+kmod-crypto-sha512 - 5.4.213-1
+kmod-crypto-user - 5.4.213-1
+kmod-diag-char - 5.4.213+1-1
+kmod-dpi - 5.4.213+1.0.2-git-2026.230.34063-957c3b6-1
+kmod-ebtables - 5.4.213-1
+kmod-emesh-sp - 5.4.213+gd34b66c-1
+kmod-fs-configfs - 5.4.213-1
+kmod-fs-exfat - 5.4.213-1
+kmod-fs-ext4 - 5.4.213-1
+kmod-fs-f2fs - 5.4.213-1
+kmod-fs-msdos - 5.4.213-1
+kmod-fs-ntfs - 5.4.213-1
+kmod-fs-ntfs3 - 5.4.213-1
+kmod-fs-vfat - 5.4.213-1
+kmod-fuse - 5.4.213-1
+kmod-gl-sdk4-black_white_list - 5.4.213+git-2026.205.39105-1826a18-1
+kmod-gl-sdk4-dns-mark - 5.4.213+git-2026.154.27173-5839b45-1
+kmod-gl-sdk4-fan - 5.4.213+git-2025.020.35137-beb76bd-1
+kmod-gl-sdk4-hw-check - 5.4.213+git-2025.189.32048-ad85675-1
+kmod-gl-sdk4-hw-info - 5.4.213+git-2026.085.22538-317b10e-1
+kmod-gl-sdk4-kmwan - 5.4.213+git-2026.209.35508-803c00f-1
+kmod-gl-sdk4-mpflow_statistics - 5.4.213+git-2026.155.14957-34bbb87-1
+kmod-gl-sdk4-parental-control - 5.4.213+git-2026.202.42677-e71b6d9-1
+kmod-gl-sdk4-repeater - 5.4.213+git-2026.254.05263-399e24b-1
+kmod-gl-sdk4-tertf - 5.4.213+git-2026.198.32919-d90bd92-1
+kmod-gpio-button-hotplug - 5.4.213-3
+kmod-gre - 5.4.213-1
+kmod-gre6 - 5.4.213-1
+kmod-hwmon-core - 5.4.213-1
+kmod-hwmon-pwmfan - 5.4.213-1
+kmod-ifb - 5.4.213-1
+kmod-ikconfig - 5.4.213-1
+kmod-inet-diag - 5.4.213-1
+kmod-input-core - 5.4.213-1
+kmod-ip6-tunnel - 5.4.213-1
+kmod-ip6tables - 5.4.213-1
+kmod-ipsec - 5.4.213-1
+kmod-ipsec4 - 5.4.213-1
+kmod-ipsec6 - 5.4.213-1
+kmod-ipt-conntrack - 5.4.213-1
+kmod-ipt-conntrack-extra - 5.4.213-1
+kmod-ipt-conntrack-label - 5.4.213-1
+kmod-ipt-core - 5.4.213-1
+kmod-ipt-extra - 5.4.213-1
+kmod-ipt-filter - 5.4.213-1
+kmod-ipt-fullconenat - 5.4.213+2023-01-01-74c5e6f3-1
+kmod-ipt-ipopt - 5.4.213-1
+kmod-ipt-ipsec - 5.4.213-1
+kmod-ipt-ipset - 5.4.213-1
+kmod-ipt-nat - 5.4.213-1
+kmod-ipt-nat-extra - 5.4.213-1
+kmod-ipt-nat6 - 5.4.213-1
+kmod-ipt-nathelper-rtsp - 5.4.213+3.24-1
+kmod-ipt-nfqueue - 5.4.213-1
+kmod-ipt-physdev - 5.4.213-1
+kmod-ipt-raw - 5.4.213-1
+kmod-ipt-raw6 - 5.4.213-1
+kmod-ipt-sctp - 5.4.213-1
+kmod-ipt-tproxy - 5.4.213-1
+kmod-iptunnel - 5.4.213-1
+kmod-iptunnel4 - 5.4.213-1
+kmod-iptunnel6 - 5.4.213-1
+kmod-l2tp - 5.4.213-1
+kmod-l2tp-eth - 5.4.213-1
+kmod-l2tp-ip - 5.4.213-1
+kmod-leds-gpio - 5.4.213-1
+kmod-lib-crc-ccitt - 5.4.213-1
+kmod-lib-crc16 - 5.4.213-1
+kmod-lib-crc32c - 5.4.213-1
+kmod-lib-textsearch - 5.4.213-1
+kmod-lib-zlib-deflate - 5.4.213-1
+kmod-lib-zlib-inflate - 5.4.213-1
+kmod-loop - 5.4.213-1
+kmod-macvlan - 5.4.213-1
+kmod-mii - 5.4.213-1
+kmod-mpls - 5.4.213-1
+kmod-mppe - 5.4.213-1
+kmod-mptcp - 5.4.213-1
+kmod-mtdoops - 5.4.213-1
+kmod-nat46 - 5.4.213+2022-09-19-4c5beee2-1
+kmod-nf-conncount - 5.4.213-1
+kmod-nf-conntrack - 5.4.213-1
+kmod-nf-conntrack-netlink - 5.4.213-1
+kmod-nf-conntrack-sip - 5.4.213-1
+kmod-nf-conntrack6 - 5.4.213-1
+kmod-nf-flow - 5.4.213-1
+kmod-nf-ipt - 5.4.213-1
+kmod-nf-ipt6 - 5.4.213-1
+kmod-nf-log - 5.4.213-1
+kmod-nf-log6 - 5.4.213-1
+kmod-nf-nat - 5.4.213-1
+kmod-nf-nat-sip - 5.4.213-1
+kmod-nf-nat6 - 5.4.213-1
+kmod-nf-nathelper - 5.4.213-1
+kmod-nf-nathelper-extra - 5.4.213-1
+kmod-nf-reject - 5.4.213-1
+kmod-nf-reject6 - 5.4.213-1
+kmod-nf-socket - 5.4.213-1
+kmod-nf-tproxy - 5.4.213-1
+kmod-nfnetlink - 5.4.213-1
+kmod-nfnetlink-queue - 5.4.213-1
+kmod-nft-bridge - 5.4.213-1
+kmod-nft-compat - 5.4.213-1
+kmod-nft-core - 5.4.213-1
+kmod-nft-fib - 5.4.213-1
+kmod-nft-nat - 5.4.213-1
+kmod-nft-netdev - 5.4.213-1
+kmod-nft-offload - 5.4.213-1
+kmod-nft-queue - 5.4.213-1
+kmod-nft-socket - 5.4.213-1
+kmod-nft-tproxy - 5.4.213-1
+kmod-nls-base - 5.4.213-1
+kmod-nls-cp437 - 5.4.213-1
+kmod-nls-iso8859-1 - 5.4.213-1
+kmod-nls-utf8 - 5.4.213-1
+kmod-nsh - 5.4.213-1
+kmod-nss-udp-st-drv - 5.4.213+gd34b66c-dirty-1
+kmod-openvswitch - 5.4.213+2.17.9-1
+kmod-ovpn-dco-v2 - 5.4.213+0.2.20241216-1
+kmod-ppp - 5.4.213-1
+kmod-pppoe - 5.4.213-1
+kmod-pppol2tp - 5.4.213-1
+kmod-pppox - 5.4.213-1
+kmod-pptp - 5.4.213-1
+kmod-qca-cnss - 5.4.213+gd34b66c-dirty-1
+kmod-qca-mcs - 5.4.213+gd34b66c-dirty-1
+kmod-qca-nss-dp - 5.4.213+gd34b66c-dirty-1
+kmod-qca-nss-ecm-premium - 5.4.213+gd34b66c-dirty-1
+kmod-qca-nss-ecm-wifi-plugin - 5.4.213+gd34b66c-dirty-1
+kmod-qca-nss-eip - 5.4.213+gd34b66c-dirty-1
+kmod-qca-nss-eip-crypto - 5.4.213+gd34b66c-dirty-1
+kmod-qca-nss-eip-ipsec - 5.4.213+gd34b66c-dirty-1
+kmod-qca-nss-fls - 5.4.213+gd34b66c-dirty-1
+kmod-qca-nss-macsec - 5.4.213+gd34b66c-dirty-1
+kmod-qca-nss-nsm - 5.4.213+gd34b66c-dirty-1
+kmod-qca-nss-ppe - 5.4.213+gd34b66c-dirty-2
+kmod-qca-nss-ppe-bridge-mgr - 5.4.213+gd34b66c-dirty-2
+kmod-qca-nss-ppe-ds - 5.4.213+gd34b66c-dirty-1
+kmod-qca-nss-ppe-gretap - 5.4.213+gd34b66c-dirty-2
+kmod-qca-nss-ppe-l2tp - 5.4.213+gd34b66c-dirty-2
+kmod-qca-nss-ppe-lag-mgr - 5.4.213+gd34b66c-dirty-2
+kmod-qca-nss-ppe-mapt - 5.4.213+gd34b66c-dirty-2
+kmod-qca-nss-ppe-mirror-test - 5.4.213+gd34b66c-dirty-1
+kmod-qca-nss-ppe-netlink - 5.4.213+gd34b66c-dirty-2
+kmod-qca-nss-ppe-pppoe-mgr - 5.4.213+gd34b66c-dirty-2
+kmod-qca-nss-ppe-qdisc - 5.4.213+gd34b66c-dirty-2
+kmod-qca-nss-ppe-rule - 5.4.213+gd34b66c-dirty-2
+kmod-qca-nss-ppe-tun - 5.4.213+gd34b66c-dirty-2
+kmod-qca-nss-ppe-tunipip6 - 5.4.213+gd34b66c-dirty-2
+kmod-qca-nss-ppe-vlan-mgr - 5.4.213+gd34b66c-dirty-2
+kmod-qca-nss-ppe-vp - 5.4.213+gd34b66c-dirty-2
+kmod-qca-nss-ppe-vxlanmgr - 5.4.213+gd34b66c-dirty-2
+kmod-qca-nss-sfe - 5.4.213+gd34b66c-dirty-1
+kmod-qca-ovsmgr - 5.4.213+gd34b66c-dirty-2
+kmod-qca-ssdk-nohnat - 5.4.213+gd34b66c-dirty-1
+kmod-qca-wifi-unified-profile - 5.4.213+gd34b66c-dirty-1
+kmod-qca8k - 5.4.213-1
+kmod-qpic_panel_ertft - 5.4.213+1-1
+kmod-rsrcmgr-netstandby-drv - 5.4.213+gd34b66c-dirty-2
+kmod-rtl8372n - 5.4.213-1
+kmod-sched - 5.4.213-1
+kmod-sched-act-ipt - 5.4.213-1
+kmod-sched-act-police - 5.4.213-1
+kmod-sched-cake - 5.4.213-1
+kmod-sched-connmark - 5.4.213-1
+kmod-sched-core - 5.4.213-1
+kmod-sched-pie - 5.4.213-1
+kmod-sched-prio - 5.4.213-1
+kmod-sched-red - 5.4.213-1
+kmod-scsi-core - 5.4.213-1
+kmod-sit - 5.4.213-1
+kmod-slhc - 5.4.213-1
+kmod-tun - 5.4.213-1
+kmod-udptunnel4 - 5.4.213-1
+kmod-udptunnel6 - 5.4.213-1
+kmod-usb-acm - 5.4.213-1
+kmod-usb-configfs - 5.4.213+1-1
+kmod-usb-core - 5.4.213-1
+kmod-usb-dwc3-internal - 5.4.213+1-1
+kmod-usb-dwc3-qcom-internal - 5.4.213+1-1
+kmod-usb-f-diag - 5.4.213+1-1
+kmod-usb-gadget - 5.4.213-1
+kmod-usb-gdiag - 5.4.213+1-1
+kmod-usb-lib-composite - 5.4.213-1
+kmod-usb-net - 5.4.213-1
+kmod-usb-net-cdc-ether - 5.4.213-1
+kmod-usb-net-cdc-ncm - 5.4.213-1
+kmod-usb-net-huawei-cdc-ncm - 5.4.213-1
+kmod-usb-net-ipheth - 5.4.213-1
+kmod-usb-net-qmi-wwan - 5.4.213-1
+kmod-usb-net-rndis - 5.4.213-1
+kmod-usb-phy-ipq5018 - 5.4.213+1-1
+kmod-usb-serial - 5.4.213-1
+kmod-usb-serial-option - 5.4.213-1
+kmod-usb-serial-wwan - 5.4.213-1
+kmod-usb-storage - 5.4.213-1
+kmod-usb-storage-extras - 5.4.213-1
+kmod-usb-storage-uas - 5.4.213-1
+kmod-usb-wdm - 5.4.213-1
+kmod-usb-xhci-hcd - 5.4.213-1
+kmod-usb3 - 5.4.213-1
+kmod-veth - 5.4.213-1
+kmod-vxlan - 5.4.213-1
+kmod-wifidog-ng - 5.4.213+2.0.0-1
+kmod-wireguard - 5.4.213+1.0.20220627-1
+libamxa - v0.12.1-1
+libamxb - v4.17.0-1
+libamxc - v2.7.1-1
+libamxd - v6.11.1-1
+libamxj - v1.2.1-1
+libamxm - v0.1.1-1
+libamxo - v5.7.1-1
+libamxp - v2.10.0-1
+libamxrt - v0.8.0-1
+libamxs - v0.9.0-1
+libamxt - v1.2.0-1
+libarchive - 3.6.2-2
+libathtestcmd - gd34b66c-dirty-1
+libatomic1 - 12.3.0-4
+libattr - 2.5.1-1
+libavahi-client - 0.8-8
+libavahi-dbus-support - 0.8-8
+libblkid1 - 2.39-2
+libblobmsg-json20230523 - 2023-05-23-75a3b870-1
+libbpf1 - 1.2.2-1
+libbz2-1.0 - 1.0.8-1
+libc - 1.2.4-4
+libcap - 2.69-1
+libcap-ng - 0.8.3-2
+libcomerr0 - 1.47.0-2
+libcurl4 - 8.6.0-1
+libdaemon - 0.14-5
+libdbus - 1.13.18-12
+libedit - 20221030-3.1-1
+libelf1 - 0.189-1
+libev - 4.33-2
+libevent2-7 - 2.1.12-1
+libexif - 0.6.24-1
+libexpat - 2.5.0-1
+libext2fs2 - 1.47.0-2
+libf2fs6 - 1.16.0-1
+libffi - 3.4.2-2
+libffmpeg-audio-dec - 6.1.2-2
+libflac - 1.3.4-1
+libgcc1 - 12.3.0-4
+libgcrypt - 1.10.2-1
+libgmp10 - 6.2.1-1
+libgnutls - 3.8.3-1
+libgpg-error - 1.47-1
+libhyficommon - gd34b66c-dirty-1
+libid3tag - 0.16.3-1
+libimobiledevice - 1.3.0-2
+libimtp - v2.7.0-1
+libiperf3 - 3.10-1
+libipset13 - 7.17-1
+libiptext-nft0 - 1.8.8-2
+libiptext0 - 1.8.8-2
+libiptext6-0 - 1.8.8-2
+libiwinfo-lua - 2023-07-01-ca79f641-1
+libiwinfo-lua54 - 2
+libiwinfo20230701 - 2023-07-01-ca79f641-1
+libjpeg-turbo - 2.1.4-2
+libjson-c5 - 0.16-3
+libjson-script20230523 - 2023-05-23-75a3b870-1
+liblua5.1.5 - 5.1.5-10
+liblua5.4-5.4 - 5.4.7-1
+liblucihttp-lua - 2023-03-15-9b5b683f-1
+liblucihttp-ucode - 2023-03-15-9b5b683f-1
+liblucihttp0 - 2023-03-15-9b5b683f-1
+liblz4-1 - 1.9.4-1
+liblzma - 5.4.6-1
+liblzo2 - 2.10-4
+libmagic - 5.44-1
+libminiupnpc - 2.2.3-1
+libmnl0 - 1.0.5-1
+libnatpmp1 - 20150609-3
+libncurses6 - 6.4-2
+libnetfilter-conntrack3 - 1.0.9-2
+libnetfilter-cthelper0 - 1.0.0-2
+libnetfilter-cttimeout1 - 1.0.0-2
+libnetfilter-queue1 - 1.0.5-4
+libnettle8 - 3.9.1-1
+libnfnetlink0 - 1.0.2-1
+libnftnl11 - 1.2.6-1
+libnghttp2-14 - 1.57.0-1
+libnl-cli200 - 3.7.0-1
+libnl-core200 - 3.7.0-1
+libnl-genl200 - 3.7.0-1
+libnl-nf200 - 3.7.0-1
+libnl-ppe - 1
+libnl-route200 - 3.7.0-1
+libnl-tiny1 - 2023-07-27-bc92a280-1
+libnl200 - 3.7.0-1
+libogg0 - 1.3.5-1
+libopenssl-conf - 3.0.13-1
+libopenssl-legacy - 3.0.13-1
+libopenssl3 - 3.0.13-1
+libpcap1 - 1.10.4-1
+libpcre - 8.44-3
+libplist - 2.2.0-3
+libpopt0 - 1.19-1
+libprotobuf-c - 1.4.1-1
+libpthread - 1.2.4-4
+libreadline8 - 8.2-1
+libroxml2 - 3.0.2-2
+librt - 1.2.4-4
+libsahtrace - v1.15.0-1
+libsmartcols1 - 2.39-2
+libsqlite3-0 - 3410200-1
+libss2 - 1.47.0-2
+libstdcpp6 - 12.3.0-4
+libtasn1 - 4.19.0-2
+libtcmd - gd34b66c-dirty-1
+libtirpc - 1.3.3-1
+libtlv2 - gd34b66c-dirty-1
+libtlvutil - gd34b66c-dirty-1
+libubox-lua - 2023-05-23-75a3b870-1
+libubox20230523 - 2023-05-23-75a3b870-1
+libubus-lua - 2025-12-02-3cc98db1-1
+libubus20251202 - 2025-12-02-3cc98db1-1
+libuci-lua - 2023-08-10-5781664d-1
+libuci-lua54 - 2
+libuci20130104 - 2023-08-10-5781664d-1
+libuclient20201210 - 2023-04-13-007d9454-1
+libucode20230711 - 2023-11-07-a6e75e02-1
+libunwind8 - 1.6.2-1
+liburing - 2.3-1
+libusb-1.0-0 - 1.0.26-3
+libusbmuxd - 2.0.2-1
+libusp - v2.8.0-1
+libuspi - v1.4.0-1
+libuspprotobuf - v0.5.3-1
+libustream-openssl20201210 - 2023-02-25-498f6e26-1
+libuuid1 - 2.39-2
+libuv1 - 1.48.0-1
+libvorbis - 1.3.7-2
+libwifisoncfg - gd34b66c-dirty-1
+libxml2 - 2.11.4-1
+libxtables12 - 1.8.8-2
+logd - 2022-08-13-4c7b720b-2
+losetup - 2.39-2
+lsqlite3 - 0.9.5-1
+lsqlite3-lua5.4 - 0.9.5-1
+lua - 5.1.5-10
+lua-amx - v0.9.1-2
+lua-cjson - 2.1.0-1
+lua-cjson-lua5.4 - 2.1.0-1
+lua-eco - 4.1.7-1
+lua-eco-base64 - 4.1.7-1
+lua-eco-dns - 4.1.7-1
+lua-eco-hmac - 4.1.7-1
+lua-eco-http - 4.1.7-1
+lua-eco-ip - 4.1.7-1
+lua-eco-log - 4.1.7-1
+lua-eco-md5 - 4.1.7-1
+lua-eco-mqtt - 4.1.7-1
+lua-eco-netlink - 4.1.7-1
+lua-eco-nl80211 - 4.1.7-1
+lua-eco-sha256 - 4.1.7-1
+lua-eco-socket - 4.1.7-1
+lua-eco-ssl - 4.1.7-1
+lua-eco-termios - 4.1.7-1
+lua-eco-ubus - 4.1.7-1
+lua-ffi-lua5.4 - 1.3.0-1
+lua-htmlparser - 2023-04-06-5ce9a775-1
+lua5.4 - 5.4.7-1
+luabitop - 1.0.2-1
+luasocket - 3.1.0-1
+luci - git-24.316.15780-3601c2a
+luci-app-firewall - git-24.316.15780-3601c2a
+luci-app-opkg - git-24.316.15780-3601c2a
+luci-base - git-26.261.38262-d0a5755
+luci-compat - git-24.316.15780-3601c2a
+luci-i18n-base-zh-cn - git-24.316.15780-3601c2a
+luci-i18n-firewall-zh-cn - git-24.316.15780-3601c2a
+luci-i18n-opkg-zh-cn - git-24.316.15780-3601c2a
+luci-lib-base - git-24.316.15780-3601c2a
+luci-lib-ip - git-24.316.15780-3601c2a
+luci-lib-jsonc - git-24.316.15780-3601c2a
+luci-lib-nixio - git-24.316.15780-3601c2a
+luci-light - git-24.316.15780-3601c2a
+luci-lua-runtime - git-24.316.15780-3601c2a
+luci-mod-admin-full - git-24.316.15780-3601c2a
+luci-mod-network - git-26.261.38273-388dbd0
+luci-mod-status - git-24.316.15780-3601c2a
+luci-mod-system - git-24.316.15780-3601c2a
+luci-proto-ipv6 - git-24.316.15780-3601c2a
+luci-proto-ppp - git-24.316.15780-3601c2a
+luci-ssl-openssl - git-24.316.15780-3601c2a
+luci-theme-bootstrap - git-24.316.15780-3601c2a
+minidlna - 1.3.2-1
+minidump - gd34b66c-dirty-1
+miniupnpd-nftables - 2.3.9-3
+mkf2fs - 1.16.0-1
+mod-amxb-ubus - v3.11.0-1
+mod-amxb-usp - v5.10.0-2
+mod-ba-cli - v0.17.0-1
+mod-dmext - v0.15.1-1
+mod-dmproxy - v1.6.1-1
+mod-pcm-svc - v0.18.0-1
+mptun-core - 2024-01-04-52c8e708
+mtd - 26
+myftm - gd34b66c-dirty-1
+netifd - 2024-01-04-c18cc79d-1
+netify-plm - 1.2.2.20260401-2
+netify-proc-aggregator - 1.2.8.20260401-2
+netify-proc-core - 1.2.3.20260401-2
+netify-proc-flow-actions - 1.2.11.20260401-2
+netify-sink-http - 1.2.1.20260401-3
+netify-sink-log - 1.2.1.20260401-3
+netify-sink-socket - 1.2.1.20260401-3
+netifyd - 5.2.8.20260401-1
+nftables-json - 1.0.8-1
+nginx-ssl - 1.26.1-1
+nss-udp-st - gd34b66c-dirty-1
+ntfs-3g - 2022.10.3-1
+ntfs-3g-utils - 2022.10.3-1
+odhcp6c - 2023-05-12-bcd28363-20
+odhcpd-ipv6only - 2023-10-24-d8118f6e-1
+openssl-util - 3.0.13-1
+openvpn-easy-rsa - 3.1.3-1
+openvpn-openssl - 2.6.12-1
+openwrt-keyring - 2022-03-25-62471e69-2
+opkg - 2022-02-24-d038e5b6-2
+oui-librpc - git-2024.362.14668-43ca456-1
+pcm-manager - v0.25.0-1
+pm-utils - 1.4.1-1
+ppecfg - 1
+ppp - 2.4.9.git-2021-01-04-4
+ppp-mod-pppoe - 2.4.9.git-2021-01-04-4
+ppp-mod-pppol2tp - 2.4.9.git-2021-01-04-4
+ppp-mod-pptp - 2.4.9.git-2021-01-04-4
+pppoe-discovery - 2.4.9.git-2021-01-04-4
+procd - 2023-06-25-2db83655-2
+procd-seccomp - 2023-06-25-2db83655-2
+procd-ujail - 2023-06-25-2db83655-2
+prplmesh - 2026-03-26-84138e0f-41
+qca-acfg - gd34b66c-dirty-1
+qca-cfg80211 - gd34b66c-dirty-1
+qca-cfg80211tool - gd34b66c-dirty-1
+qca-cnss-daemon - gd34b66c-dirty-1
+qca-diag - gd34b66c-dirty-1
+qca-hapd-supp - gd34b66c-dirty-1
+qca-hapd-supp-macsec - gd34b66c-dirty-1
+qca-hostapd-cli - gd34b66c-dirty-1
+qca-icm - gd34b66c-dirty-1
+qca-iface-mgr - gd34b66c-dirty-1
+qca-lowi - gd34b66c-dirty-1
+qca-mcs-apps - gd34b66c-dirty-1
+qca-nsm-app - gd34b66c-dirty-1
+qca-nsm-lib - gd34b66c-dirty-1
+qca-qmi-framework - gd34b66c-dirty-1
+qca-sal-qos - gd34b66c-dirty-1
+qca-sal-qos-test - gd34b66c-dirty-1
+qca-sal-rule - gd34b66c-dirty-1
+qca-sal-rule-test - gd34b66c-dirty-1
+qca-spectral - gd34b66c-dirty-1
+qca-ssdk-shell - gd34b66c-dirty-1
+qca-thermald - gd34b66c-dirty-1
+qca-wifi-scripts - 1
+qca-wlanfw-upgrade - 1
+qca-wpa-cli - gd34b66c-dirty-1
+qca-wrapd - gd34b66c-dirty-1
+qti-encrypt - 1.0-1
+qti-license-pfm - 1
+qti-mfg-provision - 1.0-1
+relayd - 2023-01-28-f646ba40-1
+resolveip - 2
+rpcd - 2023-07-01-c07ab2f9-1
+rpcd-mod-file - 2023-07-01-c07ab2f9-1
+rpcd-mod-iwinfo - 2023-07-01-c07ab2f9-1
+rpcd-mod-luci - 20230123-1
+rpcd-mod-rrdns - 20170710
+rpcd-mod-ucode - 2023-07-01-c07ab2f9-1
+rtty-openssl - 8.1.5-2
+samba4-libs - 4.18.8-1
+samba4-server - 4.18.8-1
+samba4-utils - 4.18.8-1
+smstools3 - 3.1.21-2
+sqlite3-cli - 3410200-1
+sqm-scripts - 1.6.0-1
+squashfs4 - 4.2
+ssmtp - 2.64-7
+sudo - 1.9.14p3-1
+swconfig - 12
+sysupgrade-helper - gd34b66c-dirty-1
+tailscale - 1.92.5-1
+tc-full - 6.3.0-1
+tc-mod-iptables - 6.3.0-1
+terminfo - 6.4-2
+tor - 0.4.8.9-1
+tor-geoip - 0.4.8.9-1
+ubi-utils - 2.1.5-1
+uboot-envtools - 2023.04-1
+ubox - 2022-08-13-4c7b720b-2
+ubus - 2025-12-02-3cc98db1-1
+ubusd - 2025-12-02-3cc98db1-1
+uci - 2023-08-10-5781664d-1
+uclient-fetch - 2023-04-13-007d9454-1
+ucode - 2023-11-07-a6e75e02-1
+ucode-mod-fs - 2023-11-07-a6e75e02-1
+ucode-mod-html - 1
+ucode-mod-lua - 1
+ucode-mod-math - 2023-11-07-a6e75e02-1
+ucode-mod-ubus - 2023-11-07-a6e75e02-1
+ucode-mod-uci - 2023-11-07-a6e75e02-1
+uhttpd - 2023-06-25-34a8a74d-2
+uhttpd-mod-ubus - 2023-06-25-34a8a74d-2
+unzip - 6.0-8
+uqmi - 2022-10-20-c8c9f105-1
+urandom-seed - 3
+uriparser - 0.9.3-1
+urngd - 2023-11-01-44365eb1-1
+usb-modeswitch - 2022-02-24-3c8595a4-1
+usbmuxd - 1.1.1-1
+usign - 2020-05-23-f1f65026-1
+vsftpd-tls - 3.0.3-3
+wififw_mount_script - 1
+wireguard-tools - 1.0.20210424-2
+wireless-regdb - 2024.07.04-1
+wireless-tools - 29-6
+wsdd2 - 2023-12-21-b676d8ac-1
+wwan - 2019-04-29-6
+xtables-nft - 1.8.8-2
+yajl - 2.1.0-2
+zerotier - 1.14.1-1
+zlib - 1.2.13-1
+zoneinfo-core - 2025b-1
+=== INIT SCRIPTS ===
+01_skb_recycler
+adguardhome
+amx-shutdown-wait
+avahi-daemon
+bark
+boot
+boot-ftm
+breakpad
+carrier-monitor
+chronyd
+cnss_diag
+cron
+dbus
+diag_socket_app
+disk_manage
+dnscrypt-proxy
+dnsmasq
+dnsproxy
+done
+dropbear
+edgerouter
+etherwake
+fcgiwrap
+firewall
+fix-hostapd
+fix-mtk-eth
+fix-qsdk-eth
+fix-qsdk-phy
+fix-qsdk-wifi
+fstab
+ftm
+fullconenat
+gl-alarm
+gl-black_white_list
+gl-cloud
+gl-mesh
+gl-ngx-session
+gl-portal
+gl-tertf
+gl-txpower-init
+gl-update-logo
+gl-vlan-port-map
+gl_cellular_manager
+gl_check_crash
+gl_clients
+gl_crash_log
+gl_ddns
+gl_dns
+gl_dpi
+gl_dpi_dnsmasq_prepare
+gl_dpi_flow_statistics
+gl_eqos
+gl_fan
+gl_init
+gl_ipv6
+gl_led
+gl_logread
+gl_nas_diskmanager
+gl_nas_sys
+gl_nas_sys_dl
+gl_nas_sys_up
+gl_s2s
+gl_tethering
+gl_timer
+gpio_switch
+hostapd_cli
+inetd
+init-dnsmasq-conf
+init_new_provider.sh
+ipq-done
+irq-smp-affinity
+kmwan
+led
+license-pfm
+load_cnss2
+log
+macsec
+mcsd
+minidlna
+minidump2nvmem
+miniupnpd
+modem_signal
+mpflow
+mpifd
+mptun
+mtk-hwnat-post
+netifyd
+network
+nginx
+odhcpd
+openssl
+openvpn
+openvpn_init_tap_s2s
+packet_steering
+parental_control
+pcm-manager
+plugins
+port_forward
+powerctl
+qca-acfg
+qca-hostapd
+qca-nss-dp
+qca-nss-ecm
+qca-nss-ipsec
+qca-nss-ppe-bridge-mgr
+qca-nss-ppe-ds
+qca-ssdk
+qca-wifi-configurator
+qca-wpa-supplicant
+qca_dsa
+qcawifi-config-cmd
+qcawifi-legacy
+relayd
+repeater
+rpcd
+rtty
+samba4
+sip_alg
+sms_manager
+smstools3
+sqm
+ssid_steering
+stubby-vpn
+sudo
+sysctl
+sysfixtime
+system
+tailscale
+thermal
+tor
+trl-client
+trymodedone
+turn_on_usb_power
+ucitrack
+uhttpd
+umount
+urandom_seed
+urngd
+usb3_disable
+usbmode
+usbmuxd
+vpn-client
+vsftpd
+webdav_ser
+wifi_fw_done
+wifi_fw_mount
+wsdd2
+zerotier
+=== DHCP LEASES ===
+1798227141 52:54:00:11:22:33 192.168.150.136 W- 01:52:54:00:11:22:33
+1798227246 d8:9d:67:ca:07:a2 192.168.150.247 Sentinel3kali 01:d8:9d:67:ca:07:a2
+1798228645 00:0c:29:01:68:ca 192.168.150.194 IVOTECH-Serv-VM 01:00:0c:29:01:68:ca
+1798231943 38:05:25:37:c5:d6 192.168.150.207 truenas *
